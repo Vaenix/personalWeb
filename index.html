@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Atelier</title>
+    <meta
+      name="description"
+      content="A personal portfolio centered on README-driven GitHub project presentation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar" aria-label="Primary">
+          <div class="brand-mark">
+            <span class="brand-dot"></span>
+            <span>Project Atelier</span>
+          </div>
+          <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#manage">Manage</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <p class="eyebrow">Selected work</p>
+            <h1>Your projects are the homepage.</h1>
+            <p class="hero-text">
+              Import public GitHub repositories, pull in their README context,
+              and present them as visual editorial cards instead of a plain repo list.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">Browse projects</a>
+              <a class="button button-secondary" href="#manage">Add a repository</a>
+            </div>
+          </section>
+
+          <aside class="hero-panel" aria-label="Portfolio summary">
+            <div class="spotlight-card">
+              <p class="panel-label">Spotlight</p>
+              <h2 id="featured-name">Import your first project</h2>
+              <p id="featured-description">
+                The strongest repository becomes the lead story here, with README-derived context and quick links.
+              </p>
+              <div class="featured-meta">
+                <span id="featured-language">README preview pending</span>
+                <span id="featured-stars">0 stars</span>
+              </div>
+            </div>
+
+            <dl class="hero-stats" aria-label="Portfolio highlights">
+              <div>
+                <dt>Projects</dt>
+                <dd id="repo-count">0</dd>
+              </div>
+              <div>
+                <dt>Primary stack</dt>
+                <dd id="primary-language">None yet</dd>
+              </div>
+              <div>
+                <dt>Presentation</dt>
+                <dd>README driven</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section class="section projects-section" id="projects">
+          <div class="section-heading">
+            <p class="eyebrow">Portfolio wall</p>
+            <h2>Projects first, management second</h2>
+            <p>
+              Each card uses repository metadata plus extracted README content,
+              so visitors see what the project is, how it works, and where to go next.
+            </p>
+          </div>
+
+          <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="section manage-section" id="manage">
+          <div class="section-heading">
+            <p class="eyebrow">Manage portfolio</p>
+            <h2>Add or refine projects</h2>
+            <p>
+              Import a public repository, optionally override its lead summary,
+              then pin or edit the card after it appears in the gallery.
+            </p>
+          </div>
+
+          <div class="manage-layout">
+            <form id="repo-form" class="manage-card">
+              <label class="field">
+                <span>Repository URL</span>
+                <input
+                  id="repo-url"
+                  name="repo-url"
+                  type="url"
+                  placeholder="https://github.com/owner/repo"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span>Custom lead summary</span>
+                <textarea
+                  id="repo-summary"
+                  name="repo-summary"
+                  rows="4"
+                  placeholder="Optional. Override the summary used on the project card."
+                ></textarea>
+              </label>
+
+              <div class="manage-actions">
+                <button class="button button-primary" type="submit">
+                  Import project
+                </button>
+                <button
+                  class="button button-secondary"
+                  id="clear-projects"
+                  type="button"
+                >
+                  Clear saved projects
+                </button>
+              </div>
+
+              <p class="status-message" id="form-status" aria-live="polite"></p>
+            </form>
+
+            <aside class="manage-card manage-note">
+              <p class="panel-label">Display logic</p>
+              <ul>
+                <li>README heading becomes the project lead when available.</li>
+                <li>The first useful README paragraph becomes the project narrative.</li>
+                <li>Topic tags and metadata turn into a visual cover and quick stats.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="contact">
+        <p>Built to frame your work as a portfolio, not as a tool demo.</p>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </footer>
+    </div>
+
+    <template id="project-card-template">
+      <article class="project-card">
+        <div class="project-cover">
+          <div class="cover-topline">
+            <p class="project-language"></p>
+            <button class="pin-toggle" type="button"></button>
+          </div>
+          <div class="cover-body">
+            <p class="cover-kicker">README insight</p>
+            <h3 class="project-name"></h3>
+            <p class="project-headline"></p>
+          </div>
+          <ul class="cover-keywords"></ul>
+        </div>
+
+        <div class="project-body">
+          <p class="project-description"></p>
+          <ul class="readme-points"></ul>
+          <ul class="topic-list"></ul>
+          <dl class="project-stats">
+            <div>
+              <dt>Stars</dt>
+              <dd class="project-stars"></dd>
+            </div>
+            <div>
+              <dt>Updated</dt>
+              <dd class="project-updated"></dd>
+            </div>
+          </dl>
+          <div class="project-links">
+            <a class="button button-secondary repo-link" target="_blank" rel="noreferrer">
+              Repository
+            </a>
+            <a class="button button-primary demo-link" target="_blank" rel="noreferrer">
+              Live URL
+            </a>
+          </div>
+          <div class="project-tools">
+            <button class="text-button edit-button" type="button">Edit summary</button>
+            <button class="text-button delete-button" type="button">Remove</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
