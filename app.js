@@ -218,13 +218,22 @@ function hashString(input) {
 
 function getCardPalette(project) {
   const seed = Math.abs(hashString(`${project.name}-${project.language || "stack"}`));
-  const hueA = seed % 360;
-  const hueB = (seed * 1.7) % 360;
+  const hueA = 190 + (seed % 90);
+  const hueB = 10 + ((seed * 1.7) % 70);
 
   return {
-    coverA: `hsla(${hueA}, 86%, 62%, 0.34)`,
-    coverB: `hsla(${hueB}, 88%, 66%, 0.24)`,
+    coverA: `hsla(${hueA}, 48%, 76%, 0.72)`,
+    coverB: `hsla(${hueB}, 58%, 80%, 0.62)`,
   };
+}
+
+function getProjectInitials(name) {
+  return name
+    .split(/[\s_-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((chunk) => chunk[0]?.toUpperCase() || "")
+    .join("");
 }
 
 function getSortedProjects() {
@@ -273,17 +282,14 @@ function renderProjects() {
   sorted.forEach((project) => {
     const node = elements.cardTemplate.content.cloneNode(true);
     const card = node.querySelector(".project-card");
-    const cover = node.querySelector(".project-cover");
+    const posterLink = node.querySelector(".project-poster-link");
+    const poster = node.querySelector(".project-poster");
+    const posterInitials = node.querySelector(".poster-initials");
     const language = node.querySelector(".project-language");
-    const pinToggle = node.querySelector(".pin-toggle");
     const name = node.querySelector(".project-name");
     const headline = node.querySelector(".project-headline");
     const description = node.querySelector(".project-description");
-    const coverKeywords = node.querySelector(".cover-keywords");
-    const readmePoints = node.querySelector(".readme-points");
     const topics = node.querySelector(".topic-list");
-    const stars = node.querySelector(".project-stars");
-    const updated = node.querySelector(".project-updated");
     const repoLink = node.querySelector(".repo-link");
     const demoLink = node.querySelector(".demo-link");
     const editButton = node.querySelector(".edit-button");
@@ -292,16 +298,15 @@ function renderProjects() {
     const isShowcase = String(project.id).startsWith("showcase-");
 
     const palette = getCardPalette(project);
-    cover.style.setProperty("--cover-a", palette.coverA);
-    cover.style.setProperty("--cover-b", palette.coverB);
+    poster.style.setProperty("--cover-a", palette.coverA);
+    poster.style.setProperty("--cover-b", palette.coverB);
 
     language.textContent = project.language || "Mixed stack";
-    pinToggle.textContent = project.pinned ? "Pinned" : "Pin";
     name.textContent = project.name;
     headline.textContent = project.headline || "README preview";
     description.textContent = project.description;
-    stars.textContent = String(project.stars);
-    updated.textContent = formatUpdatedDate(project.updatedAt);
+    posterInitials.textContent = getProjectInitials(project.name);
+    posterLink.href = project.homepage || project.repoUrl;
     repoLink.href = project.repoUrl;
 
     if (project.homepage) {
@@ -313,27 +318,11 @@ function renderProjects() {
       demoLink.textContent = "No live URL";
     }
 
-    const coverItems = project.keywords.length
+    const topicItems = project.keywords.length
       ? project.keywords
-      : [project.owner, project.language || "Project", `${project.stars} stars`];
-    coverItems.slice(0, 3).forEach((keyword) => {
-      const item = document.createElement("li");
-      item.textContent = keyword;
-      coverKeywords.appendChild(item);
-    });
-
-    const bulletItems = project.readmeBullets.length
-      ? project.readmeBullets
-      : ["README bullets will appear here after import."];
-    bulletItems.slice(0, 3).forEach((bullet) => {
-      const item = document.createElement("li");
-      item.textContent = bullet;
-      readmePoints.appendChild(item);
-    });
-
-    const topicItems = project.topics.length
-      ? project.topics
-      : ["curated", "portfolio", "github"];
+      : project.topics.length
+        ? project.topics
+        : ["curated", "portfolio", "github"];
     topicItems.slice(0, 5).forEach((topic) => {
       const item = document.createElement("li");
       item.textContent = topic;
@@ -341,21 +330,8 @@ function renderProjects() {
     });
 
     if (isShowcase) {
-      pinToggle.textContent = "Featured";
       tools.hidden = true;
     }
-
-    pinToggle.addEventListener("click", () => {
-      if (isShowcase) {
-        return;
-      }
-
-      projects = projects.map((entry) =>
-        entry.id === project.id ? { ...entry, pinned: !entry.pinned } : entry
-      );
-      saveProjects();
-      renderProjects();
-    });
 
     editButton.addEventListener("click", () => {
       if (isShowcase) {

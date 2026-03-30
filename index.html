@@ -6,7 +6,7 @@
     <title>Project Atelier</title>
     <meta
       name="description"
-      content="A personal portfolio centered on README-driven GitHub project presentation."
+      content="A personal portfolio with a light editorial layout and curated project presentations."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,37 +18,74 @@
   </head>
   <body>
     <div class="page-shell">
-      <header class="hero">
+      <header class="hero" id="home">
         <nav class="topbar" aria-label="Primary">
-          <div class="brand-mark">
-            <span class="brand-dot"></span>
-            <span>Project Atelier</span>
-          </div>
+          <a class="wordmark" href="#home">The Editorial Portfolio</a>
           <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
             <a href="#projects">Projects</a>
-            <a href="#manage">Manage</a>
+            <a href="#narrative">Resume</a>
             <a href="#contact">Contact</a>
+          </div>
+          <div class="nav-actions">
+            <a class="ghost-link" href="#manage">Edit Mode</a>
+            <a class="button button-primary button-compact" href="https://github.com/Vaenix" target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </nav>
 
         <div class="hero-grid">
-          <section class="hero-copy">
-            <p class="eyebrow">Selected work</p>
-            <h1>Your projects are the homepage.</h1>
+          <section class="hero-copy" id="about">
+            <p class="eyebrow">Available for selected builds</p>
+            <h1>Hello, I'm <span class="accent-text">Wenning Ma</span>, building AI products with editorial clarity.</h1>
             <p class="hero-text">
-              Import public GitHub repositories, pull in their README context,
-              and present them as visual editorial cards instead of a plain repo list.
+              I design and ship portfolio-ready software, from RAG systems to quant research tools.
+              My approach blends product thinking, readable interfaces, and technical depth so the work feels
+              precise instead of noisy.
             </p>
 
             <div class="hero-actions">
-              <a class="button button-primary" href="#projects">Browse projects</a>
-              <a class="button button-secondary" href="#manage">Add a repository</a>
+              <a class="button button-primary" href="#projects">View my work</a>
+              <a class="button button-secondary" href="https://github.com/Vaenix/personalWeb" target="_blank" rel="noreferrer">Professional repository</a>
+              <a class="button button-tertiary" href="#manage">Update portfolio</a>
             </div>
+
+            <dl class="hero-stats" aria-label="Portfolio highlights">
+              <div>
+                <dt>Expertise</dt>
+                <dd>AI product systems</dd>
+              </div>
+              <div>
+                <dt>Projects</dt>
+                <dd id="repo-count">0</dd>
+              </div>
+              <div>
+                <dt>Primary stack</dt>
+                <dd id="primary-language">None yet</dd>
+              </div>
+            </dl>
           </section>
 
-          <aside class="hero-panel" aria-label="Portfolio summary">
+          <aside class="hero-visual" aria-label="Featured profile artwork">
+            <div class="portrait-frame">
+              <div class="portrait-art">
+                <span class="brush brush-a"></span>
+                <span class="brush brush-b"></span>
+                <span class="brush brush-c"></span>
+                <div class="portrait-monogram">WM</div>
+              </div>
+
+              <div class="portrait-badge">
+                <div class="badge-icon">✦</div>
+                <div>
+                  <strong>System Designer</strong>
+                  <span>RAG, agents, quant tooling</span>
+                </div>
+              </div>
+            </div>
+
             <div class="spotlight-card">
-              <p class="panel-label">Spotlight</p>
+              <p class="eyebrow">Spotlight</p>
               <h2 id="featured-name">Import your first project</h2>
               <p id="featured-description">
                 The strongest repository becomes the lead story here, with README-derived context and quick links.
@@ -58,47 +95,118 @@
                 <span id="featured-stars">0 stars</span>
               </div>
             </div>
-
-            <dl class="hero-stats" aria-label="Portfolio highlights">
-              <div>
-                <dt>Projects</dt>
-                <dd id="repo-count">0</dd>
-              </div>
-              <div>
-                <dt>Primary stack</dt>
-                <dd id="primary-language">None yet</dd>
-              </div>
-              <div>
-                <dt>Presentation</dt>
-                <dd>README driven</dd>
-              </div>
-            </dl>
           </aside>
         </div>
       </header>
 
       <main>
         <section class="section projects-section" id="projects">
-          <div class="section-heading">
-            <p class="eyebrow">Portfolio wall</p>
-            <h2>Projects first, management second</h2>
-            <p>
-              Each card uses repository metadata plus extracted README content,
-              so visitors see what the project is, how it works, and where to go next.
-            </p>
+          <div class="section-header">
+            <div class="section-copy">
+              <p class="eyebrow">Curated selections</p>
+              <h2>Recent product and research endeavors</h2>
+            </div>
+            <a class="section-link" href="https://github.com/Vaenix?tab=repositories" target="_blank" rel="noreferrer">Explore all archives</a>
           </div>
 
           <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
         </section>
 
+        <section class="section narrative-section" id="narrative">
+          <div class="narrative-grid">
+            <div class="narrative-intro">
+              <p class="eyebrow">Experience &amp; journey</p>
+              <h2>Professional narrative</h2>
+              <p>
+                I care about interfaces that explain serious systems clearly.
+                The throughline is consistent: build something technically credible,
+                then frame it so another person can trust it in a minute.
+              </p>
+
+              <div class="hero-actions narrative-actions">
+                <a class="button button-primary" href="https://github.com/Vaenix/personalWeb" target="_blank" rel="noreferrer">Get repository</a>
+                <a class="button button-secondary" href="#manage">Update</a>
+              </div>
+
+              <div class="narrative-stats">
+                <div>
+                  <strong>30+</strong>
+                  <span>prototypes and experiments</span>
+                </div>
+                <div>
+                  <strong>12</strong>
+                  <span>systems shipped or showcased</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="timeline-period">2026 — Present</span>
+                <div class="timeline-body">
+                  <div class="timeline-headline">
+                    <h3>Agentic and knowledge systems builder</h3>
+                    <span>Independent portfolio</span>
+                  </div>
+                  <p>
+                    Designing tools that combine retrieval, structured workflows, and product-focused interfaces.
+                    Emphasis on shipping demos that are both technically sound and easy to present.
+                  </p>
+                  <ul class="timeline-tags">
+                    <li>Agent workflows</li>
+                    <li>RAG architecture</li>
+                    <li>Portfolio systems</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-period">2025 — 2026</span>
+                <div class="timeline-body">
+                  <div class="timeline-headline">
+                    <h3>Applied AI product prototyping</h3>
+                    <span>Experimental projects</span>
+                  </div>
+                  <p>
+                    Built interface-led experiments that turn abstract LLM capability into tools with a clear user journey,
+                    including internal knowledge assistants and analysis dashboards.
+                  </p>
+                  <ul class="timeline-tags">
+                    <li>FastAPI</li>
+                    <li>LangChain</li>
+                    <li>Interactive UI</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-period">2024 — 2025</span>
+                <div class="timeline-body">
+                  <div class="timeline-headline">
+                    <h3>Systems thinking through software</h3>
+                    <span>Research and exploration</span>
+                  </div>
+                  <p>
+                    Focused on turning messy workflows into repeatable systems, with an interest in quant interfaces,
+                    knowledge organization, and products that can explain themselves.
+                  </p>
+                  <ul class="timeline-tags">
+                    <li>Quant tooling</li>
+                    <li>Data workflows</li>
+                    <li>Readable design</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section class="section manage-section" id="manage">
-          <div class="section-heading">
-            <p class="eyebrow">Manage portfolio</p>
-            <h2>Add or refine projects</h2>
-            <p>
-              Import a public repository, optionally override its lead summary,
-              then pin or edit the card after it appears in the gallery.
-            </p>
+          <div class="section-header">
+            <div class="section-copy">
+              <p class="eyebrow">Portfolio controls</p>
+              <h2>Add a new repository</h2>
+            </div>
           </div>
 
           <div class="manage-layout">
@@ -124,28 +232,20 @@
                 ></textarea>
               </label>
 
-              <div class="manage-actions">
-                <button class="button button-primary" type="submit">
-                  Import project
-                </button>
-                <button
-                  class="button button-secondary"
-                  id="clear-projects"
-                  type="button"
-                >
-                  Clear saved projects
-                </button>
+              <div class="hero-actions manage-actions">
+                <button class="button button-primary" type="submit">Import project</button>
+                <button class="button button-secondary" id="clear-projects" type="button">Clear saved projects</button>
               </div>
 
               <p class="status-message" id="form-status" aria-live="polite"></p>
             </form>
 
             <aside class="manage-card manage-note">
-              <p class="panel-label">Display logic</p>
+              <p class="eyebrow">Curation logic</p>
               <ul>
-                <li>README heading becomes the project lead when available.</li>
-                <li>The first useful README paragraph becomes the project narrative.</li>
-                <li>Topic tags and metadata turn into a visual cover and quick stats.</li>
+                <li>README insight becomes the lead description for each imported project.</li>
+                <li>Featured repositories remain pinned to the top of the editorial grid.</li>
+                <li>Imported cards keep their summary unless you explicitly overwrite it.</li>
               </ul>
             </aside>
           </div>
@@ -153,50 +253,37 @@
       </main>
 
       <footer class="footer" id="contact">
-        <p>Built to frame your work as a portfolio, not as a tool demo.</p>
-        <a href="https://github.com/" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
+        <a class="footer-brand" href="#home">The Editorial Portfolio</a>
+        <div class="footer-links">
+          <a href="https://x.com/" target="_blank" rel="noreferrer">Twitter</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/Vaenix" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <p>© 2026 Wenning Ma. All rights reserved.</p>
       </footer>
     </div>
 
     <template id="project-card-template">
       <article class="project-card">
-        <div class="project-cover">
-          <div class="cover-topline">
-            <p class="project-language"></p>
-            <button class="pin-toggle" type="button"></button>
+        <a class="project-poster-link" target="_blank" rel="noreferrer">
+          <div class="project-poster">
+            <div class="poster-noise"></div>
+            <div class="poster-initials"></div>
           </div>
-          <div class="cover-body">
-            <p class="cover-kicker">README insight</p>
-            <h3 class="project-name"></h3>
-            <p class="project-headline"></p>
-          </div>
-          <ul class="cover-keywords"></ul>
-        </div>
+        </a>
 
-        <div class="project-body">
+        <div class="project-meta">
+          <p class="project-language"></p>
+          <h3 class="project-name"></h3>
+          <p class="project-headline"></p>
           <p class="project-description"></p>
-          <ul class="readme-points"></ul>
           <ul class="topic-list"></ul>
-          <dl class="project-stats">
-            <div>
-              <dt>Stars</dt>
-              <dd class="project-stars"></dd>
-            </div>
-            <div>
-              <dt>Updated</dt>
-              <dd class="project-updated"></dd>
-            </div>
-          </dl>
+
           <div class="project-links">
-            <a class="button button-secondary repo-link" target="_blank" rel="noreferrer">
-              Repository
-            </a>
-            <a class="button button-primary demo-link" target="_blank" rel="noreferrer">
-              Live URL
-            </a>
+            <a class="project-link repo-link" target="_blank" rel="noreferrer">Repository</a>
+            <a class="project-link demo-link" target="_blank" rel="noreferrer">Live preview</a>
           </div>
+
           <div class="project-tools">
             <button class="text-button edit-button" type="button">Edit summary</button>
             <button class="text-button delete-button" type="button">Remove</button>
