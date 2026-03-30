@@ -21,6 +21,27 @@ const SHOWCASE_PROJECTS = [
     ],
     keywords: ["factor selection", "backtest", "strategy updates"],
   },
+  {
+    id: "showcase-rag-hr",
+    owner: "Vaenix",
+    name: "RAG_HR",
+    headline: "HR knowledge base assistant with dynamic Markdown upload and live UI refresh",
+    description:
+      "A FastAPI and LangChain RAG system for company and HR knowledge bases. It supports default knowledge-base QA, Markdown upload to replace the active corpus, and synchronized UI updates for titles, prompts, example questions, and assistant identity.",
+    language: "Python",
+    stars: 0,
+    updatedAt: "2026-03-30T05:21:08Z",
+    repoUrl: "https://github.com/Vaenix/RAG_HR",
+    homepage: "",
+    topics: ["rag", "hr", "knowledge-base", "fastapi", "langchain"],
+    pinned: true,
+    readmeBullets: [
+      "Builds a vector knowledge base from Markdown documents with FAISS-backed retrieval.",
+      "Lets users upload and switch the active Markdown corpus directly from the web UI.",
+      "Refreshes assistant identity, welcome copy, prompts, and example questions after corpus changes.",
+    ],
+    keywords: ["RAG pipeline", "HR assistant", "dynamic markdown"],
+  },
 ];
 
 const elements = {
